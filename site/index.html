@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Google Drive HTML viewer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="viewer.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Google Drive HTML viewer</h1>
+        <p>Choose an HTML file to preview it. Drive content refreshes hourly.</p>
+      </header>
+      <p id="status" role="status">Loading files...</p>
+      <div class="viewer">
+        <nav aria-label="HTML files">
+          <ul id="file-list"></ul>
+        </nav>
+        <iframe
+          id="preview"
+          name="preview"
+          title="Selected HTML file"
+          sandbox="allow-scripts allow-forms"
+          referrerpolicy="no-referrer"
+        ></iframe>
+      </div>
+    </main>
+  </body>
+</html>

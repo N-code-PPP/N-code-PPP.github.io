@@ -1,0 +1,89 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #172033;
+  background: #f4f6fa;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+header {
+  margin-bottom: 1rem;
+}
+
+h1 {
+  margin: 0 0 0.4rem;
+}
+
+header p,
+#status {
+  color: #526078;
+}
+
+.viewer {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: 1rem;
+  min-height: 70vh;
+}
+
+nav,
+iframe {
+  border: 1px solid #d5dbe6;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+nav {
+  overflow: auto;
+  padding: 0.5rem;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li + li {
+  border-top: 1px solid #edf0f5;
+}
+
+a {
+  display: block;
+  padding: 0.7rem;
+  color: #174ea6;
+  overflow-wrap: anywhere;
+}
+
+a:focus,
+a:hover {
+  background: #edf4ff;
+}
+
+iframe {
+  width: 100%;
+  min-height: 70vh;
+}
+
+@media (max-width: 700px) {
+  main {
+    padding: 1rem;
+  }
+
+  .viewer {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    max-height: 30vh;
+  }
+}
