@@ -1,6 +1,8 @@
 import json
+import os
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 from scripts.build_drive_index import build_index
@@ -12,7 +14,10 @@ class BuildDriveIndexTest(unittest.TestCase):
             root = Path(temp_dir)
             drive_dir = root / "drive"
             (drive_dir / "nested").mkdir(parents=True)
-            (drive_dir / "index.HTML").write_text("<h1>Home</h1>")
+            home = drive_dir / "index.HTML"
+            home.write_text("<h1>Home</h1>")
+            modified = datetime(2024, 1, 2, 3, 4, 5, tzinfo=timezone.utc)
+            os.utime(home, (modified.timestamp(), modified.timestamp()))
             (drive_dir / "nested" / "about.htm").write_text("<h1>About</h1>")
             (drive_dir / "nested" / "style.css").write_text("body {}")
             output = root / "files.json"
@@ -21,7 +26,21 @@ class BuildDriveIndexTest(unittest.TestCase):
 
             self.assertEqual(
                 json.loads(output.read_text()),
-                ["drive/index.HTML", "drive/nested/about.htm"],
+                [
+                    {
+                        "path": "drive/index.HTML",
+                        "size": len("<h1>Home</h1>"),
+                        "last_modified": "2024-01-02T03:04:05Z",
+                    },
+                    {
+                        "path": "drive/nested/about.htm",
+                        "size": len("<h1>About</h1>"),
+                        "last_modified": datetime.fromtimestamp(
+                            (drive_dir / "nested" / "about.htm").stat().st_mtime,
+                            timezone.utc,
+                        ).isoformat(timespec="seconds").replace("+00:00", "Z"),
+                    },
+                ],
             )
 
 
