@@ -11,8 +11,17 @@
     <main>
       <header>
         <h1>Google Drive HTML viewer</h1>
-        <p>Choose an HTML file to preview it. Drive content refreshes hourly.</p>
+        <p>Choose an HTML file to preview it. Drive content refreshes hourly; run a sync from Actions to update it now.</p>
       </header>
+      <div class="actions">
+        <button id="refresh-list" type="button">Refresh list</button>
+        <a
+          class="button"
+          href="https://github.com/N-code-PPP/N-code-PPP.github.io/actions/workflows/static.yml"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Sync from Google Drive</a>
+      </div>
       <p id="status" role="status">Loading files...</p>
       <div class="viewer">
         <nav aria-label="HTML files">
